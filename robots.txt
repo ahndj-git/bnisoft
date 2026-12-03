@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /catalog/
 
 Sitemap: https://www.bnisoft.co.kr/sitemap.xml
