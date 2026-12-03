@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>비엔아이소프트 - 카탈로그 및 제안서 목록</title>
+    <title>BNISOFT - 비공개 자료실</title>
     <link rel="icon" type="image/png" href="../assets/bnisoft.png">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <style>
@@ -37,7 +37,118 @@
             min-height: 100vh;
         }
 
+        /* 잠금 화면 */
+        .lock-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background: linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 28px 30px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+
+        .lock-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px;
+            border-radius: 14px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lock-brand {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .lock-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .lock-desc {
+            font-size: 0.86rem;
+            color: var(--text-sub);
+            margin-bottom: 22px;
+        }
+
+        .lock-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            text-align: center;
+            letter-spacing: 0.14em;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .lock-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .lock-btn:hover {
+            background: var(--accent);
+        }
+
+        .lock-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .lock-error {
+            min-height: 20px;
+            margin-top: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #dc2626;
+        }
+
+        /* 복호화 후 목록 화면 */
         .container {
+            display: none;
             width: 100%;
             max-width: 860px;
             margin: 0 auto;
@@ -72,6 +183,25 @@
             font-size: 0.78rem;
             font-weight: 600;
             color: #e0e7ff;
+        }
+
+        .btn-lock {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-lock:hover {
+            background: rgba(255, 255, 255, 0.24);
         }
 
         .header-title {
@@ -377,108 +507,119 @@
     </style>
 </head>
 <body>
-    <main class="container">
-        <header class="header-card">
-            <div class="header-meta">
-                <span class="badge">BNISOFT</span>
-                <span class="badge">총 2건</span>
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-card">
+            <div class="lock-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
             </div>
-            <h1 class="header-title">카탈로그 및 제안서 목록</h1>
-            <p class="header-desc">항목을 클릭하면 새 탭에서 열람할 수 있으며, 개별 링크를 복사해 전달할 수 있습니다.</p>
-        </header>
+            <div class="lock-brand">BNISOFT</div>
+            <h1 class="lock-title">접속 비밀번호 입력</h1>
+            <p class="lock-desc">허가된 사용자만 열람할 수 있는 암호화된 페이지입니다.</p>
+            <form class="lock-form" id="unlockForm" autocomplete="off">
+                <input type="password" id="pwInput" class="lock-input" placeholder="비밀번호" autocomplete="new-password" required autofocus />
+                <button type="submit" id="unlockBtn" class="lock-btn">열람하기</button>
+            </form>
+            <div class="lock-error" id="lockError" role="alert"></div>
+        </div>
+    </div>
 
-        <section class="group-card" aria-label="공용 카탈로그">
-            <div class="group-header">
-                <span>공용 카탈로그 · 프레젠테이션</span>
-                <span>1건</span>
-            </div>
-            <ul class="doc-list">
-                <li class="doc-item">
-                    <a class="doc-link" href="../catalog/ai-assistant.html" target="_blank" rel="noopener">
-                        <span class="doc-num">01</span>
-                        <div class="doc-info">
-                            <div class="doc-title">항온항습기 제조·유지보수 지능화를 위한 사내 구축형 AI Agent 도입 제안</div>
-                            <div class="doc-sub">사내 구축형 AI Agent 아키텍처, 도메인 연계, 실시간 시연 시나리오 소개</div>
-                            <div class="doc-meta">
-                                <span class="tag">16:9 슬라이드 (8P)</span>
-                                <span class="tag green">발표·시연용</span>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="doc-actions">
-                        <a class="btn-open" href="../catalog/ai-assistant.html" target="_blank" rel="noopener">열기</a>
-                        <button type="button" class="btn-copy" data-url="../catalog/ai-assistant.html">링크 복사</button>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="group-card" aria-label="고객사 맞춤 제안서">
-            <div class="group-header">
-                <span>고객사 맞춤 제안서</span>
-                <span>1건</span>
-            </div>
-            <ul class="doc-list">
-                <li class="doc-item">
-                    <a class="doc-link" href="../catalog/ar-ai-agent-proposal.html" target="_blank" rel="noopener">
-                        <span class="doc-num">02</span>
-                        <div class="doc-info">
-                            <div class="doc-title">(주)에이알 사내 설치형 기업용 AI Agent 도입 제안서</div>
-                            <div class="doc-sub">기업용 AI Agent 개념, ERP·MES·원격확인·스캔등록 활용, 단계별 구축 및 H/W 비용 안내</div>
-                            <div class="doc-meta">
-                                <span class="tag">문서형 제안서</span>
-                                <span class="tag green">A4 4페이지 PDF 인쇄 지원</span>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="doc-actions">
-                        <a class="btn-open" href="../catalog/ar-ai-agent-proposal.html" target="_blank" rel="noopener">열기</a>
-                        <button type="button" class="btn-copy" data-url="../catalog/ar-ai-agent-proposal.html">링크 복사</button>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <footer class="contact-card">
-            <div class="contact-top">
-                <div class="contact-brand">
-                    <h3>비엔아이소프트</h3>
-                    <div class="biz-type">Business &amp; Information | 소프트웨어 자문, 개발 및 공급</div>
-                </div>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-row">
-                    <span class="contact-label">주소 :</span>
-                    <span>인천광역시 미추홀구 인하로 184번길 10</span>
-                </div>
-                <div class="contact-row">
-                    <span class="contact-label">E-mail :</span>
-                    <a href="mailto:ahndj@bnisoft.co.kr">ahndj@bnisoft.co.kr</a>
-                </div>
-            </div>
-            <div class="visitor-wrap">
-                <span>Copyright &copy; BNISOFT. All rights reserved.</span>
-            </div>
-        </footer>
-    </main>
+    <main class="container" id="appRoot"></main>
 
     <script>
-        document.querySelectorAll('.btn-copy').forEach((btn) => {
-            btn.addEventListener('click', async () => {
-                const fullUrl = new URL(btn.dataset.url, window.location.href).href;
-                try {
-                    await navigator.clipboard.writeText(fullUrl);
-                    const prev = btn.textContent;
-                    btn.textContent = '복사됨';
-                    btn.classList.add('copied');
-                    setTimeout(() => {
-                        btn.textContent = prev;
-                        btn.classList.remove('copied');
-                    }, 1500);
-                } catch {
-                    window.prompt('아래 링크를 복사하세요:', fullUrl);
-                }
+        const ENCRYPTED = {"s":"obP53Z/tbTU2o/1p5Z8e+Q==","iv":"ipf6Xs6RMMeKL9Px","iter":200000,"ct":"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"};
+
+        function b64ToBytes(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes;
+        }
+
+        async function decryptPayload(password) {
+            if (!window.crypto || !window.crypto.subtle) {
+                throw new Error('HTTPS 환경에서만 복호화가 지원됩니다.');
+            }
+            const enc = new TextEncoder();
+            const salt = b64ToBytes(ENCRYPTED.s);
+            const iv = b64ToBytes(ENCRYPTED.iv);
+            const ct = b64ToBytes(ENCRYPTED.ct);
+            const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+            const key = await crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt, iterations: ENCRYPTED.iter, hash: 'SHA-256' },
+                baseKey,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['decrypt']
+            );
+            const ptBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+            return new TextDecoder().decode(ptBuf);
+        }
+
+        function bindAppEvents() {
+            document.querySelectorAll('.btn-copy').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const fullUrl = new URL(btn.dataset.url, window.location.href).href;
+                    try {
+                        await navigator.clipboard.writeText(fullUrl);
+                        const prev = btn.textContent;
+                        btn.textContent = '복사됨';
+                        btn.classList.add('copied');
+                        setTimeout(() => {
+                            btn.textContent = prev;
+                            btn.classList.remove('copied');
+                        }, 1500);
+                    } catch {
+                        window.prompt('아래 링크를 복사하세요:', fullUrl);
+                    }
+                });
             });
+
+            const btnLock = document.getElementById('btnLock');
+            if (btnLock) {
+                btnLock.addEventListener('click', () => {
+                    const appRoot = document.getElementById('appRoot');
+                    appRoot.innerHTML = '';
+                    appRoot.style.display = 'none';
+                    document.title = 'BNISOFT - 비공개 자료실';
+                    document.getElementById('lockScreen').style.display = 'flex';
+                    const pwInput = document.getElementById('pwInput');
+                    pwInput.value = '';
+                    pwInput.focus();
+                });
+            }
+        }
+
+        const form = document.getElementById('unlockForm');
+        const pwInput = document.getElementById('pwInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const lockError = document.getElementById('lockError');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            lockError.textContent = '';
+            unlockBtn.disabled = true;
+            unlockBtn.textContent = '확인 중...';
+            try {
+                const html = await decryptPayload(pwInput.value);
+                const appRoot = document.getElementById('appRoot');
+                appRoot.innerHTML = html;
+                appRoot.style.display = 'block';
+                document.getElementById('lockScreen').style.display = 'none';
+                document.title = '비엔아이소프트 - 카탈로그 및 제안서 목록';
+                pwInput.value = '';
+                bindAppEvents();
+            } catch (err) {
+                lockError.textContent = err && err.message && err.message.includes('HTTPS')
+                    ? err.message
+                    : '비밀번호가 올바르지 않습니다.';
+                pwInput.select();
+            } finally {
+                unlockBtn.disabled = false;
+                unlockBtn.textContent = '열람하기';
+            }
         });
     </script>
 </body>
